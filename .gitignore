@@ -1,0 +1,12 @@
+bin/
+obj/
+dist/
+__pycache__/
+*.pyc
+.vs/
+*.sav
+*.log
+*.user
+.env
+.env.*
+*.backup-*

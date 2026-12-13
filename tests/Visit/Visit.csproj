@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/VisitRules.cs" />
+    <Compile Include="../../src/InteractionVisual.cs" />
+    <Compile Include="../../src/WaterLevelVisual.cs" />
+  </ItemGroup>
+</Project>

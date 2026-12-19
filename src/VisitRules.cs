@@ -10,6 +10,8 @@ namespace BaiyeRecirculatingLavatory
 
         internal static bool RoomForVisit(float free, float pee) => free + 0.0001f >= Reserve + pee;
 
+        internal const float FilterWatts = 30f;
+        internal const float FilterKgPerSecond = 1.25f;
         internal const float WaterPerStep = 5f;
         internal const float Reserve = 2 * WaterPerStep;
 

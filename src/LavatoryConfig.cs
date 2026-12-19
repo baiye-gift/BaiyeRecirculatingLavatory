@@ -21,7 +21,7 @@ namespace BaiyeRecirculatingLavatory
             def.UtilityOutputOffset = new CellOffset(1, 1);
             def.RequiresPowerInput = true;
             def.PowerInputOffset = new CellOffset(1, 0);
-            def.EnergyConsumptionWhenActive = 120f;
+            def.EnergyConsumptionWhenActive = VisitRules.FilterWatts;
             def.SelfHeatKilowattsWhenActive = 1f;
             def.Overheatable = false;
             def.PermittedRotations = PermittedRotations.FlipH;

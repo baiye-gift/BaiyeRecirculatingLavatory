@@ -14,7 +14,6 @@ namespace BaiyeRecirculatingLavatory
         private const float Reserve = VisitRules.Reserve;
         private const float DirtyBuffer = 34f;
         private const float FilterPerKg = 0.2f;
-        private const float FilterRate = 5f;
         private const float Epsilon = 0.0001f;
         internal static readonly Tag Filter = new Tag("Filter");
         private static readonly Tag Water = GameTagExtensions.Create(SimHashes.Water);
@@ -286,7 +285,7 @@ namespace BaiyeRecirculatingLavatory
                 return;
             }
             float requested = operational.IsOperational
-                ? Math.Min(FilterRate * dt, Math.Min(DirtyMass, storage.GetMassAvailable(Filter) / FilterPerKg))
+                ? Math.Min(VisitRules.FilterKgPerSecond * dt, Math.Min(DirtyMass, storage.GetMassAvailable(Filter) / FilterPerKg))
                 : 0f;
             var outlet = GetOutlet();
             if (outlet == Outlet.Routed) ReleaseOverflow(10f * dt, requested);

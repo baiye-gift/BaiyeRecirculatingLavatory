@@ -1,5 +1,8 @@
 using System;
 using BaiyeRecirculatingLavatory;
+float watts=VisitRules.FilterWatts, rate=VisitRules.FilterKgPerSecond;
+if (watts != 30f || rate != 1.25f || watts / rate != 24f)
+    throw new Exception("filter rating or full-load J/kg");
 CheckWaterLevel(0f, 0);
 CheckWaterLevel(9.9f, 9);
 CheckWaterLevel(9.999f, 9);
@@ -110,7 +113,7 @@ foreach(float capacity in new[]{0f,.25f,1f,-1f})
         clean-=10f;
         float dirty=16.7f;
         while(dirty>.0001f){
-            float paid=Math.Min(1f,dirty);
+            float paid=Math.Min(VisitRules.FilterKgPerSecond*.2f,dirty);
             float room=capacity<0 ? visit%2 : capacity;
             float sent=Math.Min(room,VisitRules.Overflow(clean,paid));
             clean-=sent;

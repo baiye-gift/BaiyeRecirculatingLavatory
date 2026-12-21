@@ -484,12 +484,12 @@ namespace BaiyeRecirculatingLavatory
         {
             var lines = new List<string>(6)
             {
-                Text.Local($"净水合计 {CleanMass:0.#}/24 千克\n浮球箱 {Mathf.Min(CleanMass, Reserve):0.#}/10 千克 · 顶箱 {Mathf.Max(0, CleanMass - Reserve):0.#}/14 千克",
-                    $"Clean water {CleanMass:0.#}/24 kg\nFloat tank {Mathf.Min(CleanMass, Reserve):0.#}/10 kg · Upper tank {Mathf.Max(0, CleanMass - Reserve):0.#}/14 kg")
+                Text.Local($"净水合计 {BaiyeUnits.Mass(CleanMass)} / 24 kg\n浮球箱 {BaiyeUnits.Mass(Mathf.Min(CleanMass, Reserve))} / 10 kg · 顶箱 {BaiyeUnits.Mass(Mathf.Max(0, CleanMass - Reserve))} / 14 kg",
+                    $"Clean water {BaiyeUnits.Mass(CleanMass)} / 24 kg\nFloat tank {BaiyeUnits.Mass(Mathf.Min(CleanMass, Reserve))} / 10 kg · Upper tank {BaiyeUnits.Mass(Mathf.Max(0, CleanMass - Reserve))} / 14 kg")
             };
             float dirtyRoom = Mathf.Max(0f, DirtyBuffer - DirtyMass);
             float need = Reserve + DUPLICANTSTATS.STANDARD.Secretions.PEE_PER_TOILET_PEE;
-            lines.Add(Text.Local($"污水仓可用 {dirtyRoom:0.#} 千克，每次需 {need:0.#} 千克", $"Waste space {dirtyRoom:0.#} kg, {need:0.#} kg required per visit"));
+            lines.Add(Text.Local($"污水仓可用 {BaiyeUnits.Mass(dirtyRoom)}，每次需 {BaiyeUnits.Mass(need)}", $"Waste space {BaiyeUnits.Mass(dirtyRoom)}, {BaiyeUnits.Mass(need)} required per visit"));
             if (DirtyMass > Epsilon && storage.GetMassAvailable(Filter) <= Epsilon)
                 lines.Add(Text.Local("底部滤芯需要滤料", "Bottom filter cartridge needs medium"));
             else if (DirtyMass > Epsilon && !operational.IsOperational)

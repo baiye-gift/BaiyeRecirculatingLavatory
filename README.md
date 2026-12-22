@@ -17,3 +17,6 @@
 - GitHub 源码仓库：https://github.com/baiye-gift/BaiyeRecirculatingLavatory
 - 问题反馈与建议：https://github.com/baiye-gift/BaiyeRecirculatingLavatory/issues
 
+## 许可
+
+白楪（baiye-gift）的原创内容采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE) 源码可用许可。再分发和衍生作品须保留第 2 条对 Anthropic 等主体的授权限制。游戏资源及第三方内容沿用各自的许可条款。
